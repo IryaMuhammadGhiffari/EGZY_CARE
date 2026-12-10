@@ -77,8 +77,8 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
                   <div className="flex items-center gap-2">
                     {PROGRESS.map((step, i) => (
                       <div key={step} className="flex flex-1 items-center gap-2">
-                        <div className={`size-2.5 rounded-full ${i <= idx ? "bg-primary" : "bg-[#2A2A2A]"}`} />
-                        {i < PROGRESS.length - 1 ? <div className={`h-px flex-1 ${i < idx ? "bg-primary/60" : "bg-[#2A2A2A]"}`} /> : null}
+                        <div className={`size-2.5 rounded-full ${i <= idx ? "bg-primary" : "bg-border"}`} />
+                        {i < PROGRESS.length - 1 ? <div className={`h-px flex-1 ${i < idx ? "bg-primary/60" : "bg-border"}`} /> : null}
                       </div>
                     ))}
                   </div>
@@ -131,3 +131,4 @@ function EmptyState({ hasQuery }: { hasQuery: boolean }) {
     </div>
   );
 }
+

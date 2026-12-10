@@ -134,7 +134,7 @@ body {
   line-height: 1.4;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8a8a8a;
+  color: var(--muted-foreground);
 }
 
 /* Ambient background */
@@ -179,4 +179,5 @@ html.light .egzy-ambient__grid { background-image: radial-gradient(circle at 1px
 @media (prefers-reduced-motion: reduce) {
   .egzy-ambient__glow { animation: none !important; }
 }
+
 
