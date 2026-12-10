@@ -136,3 +136,47 @@ body {
   text-transform: uppercase;
   color: #8a8a8a;
 }
+
+/* Ambient background */
+.egzy-ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.egzy-ambient__glow { position: absolute; border-radius: 9999px; filter: blur(80px); will-change: transform; }
+.egzy-ambient__glow--a {
+  top: -8rem; left: 50%; width: 42rem; height: 42rem; transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(49,246,141,0.22) 0%, rgba(49,246,141,0.0) 70%);
+  animation: egzyFloatA 16s ease-in-out infinite alternate;
+}
+.egzy-ambient__glow--b {
+  top: 28%; right: -8rem; width: 26rem; height: 26rem;
+  background: radial-gradient(circle, rgba(49,246,141,0.14) 0%, rgba(49,246,141,0.0) 70%);
+  animation: egzyFloatB 20s ease-in-out infinite alternate;
+}
+.egzy-ambient__glow--c {
+  top: 55%; left: -6rem; width: 22rem; height: 22rem;
+  background: radial-gradient(circle, rgba(44,215,242,0.12) 0%, rgba(44,215,242,0.0) 70%);
+  animation: egzyFloatA 18s ease-in-out infinite alternate-reverse;
+}
+.egzy-ambient__grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black 0%, transparent 100%);
+  opacity: 0.6;
+}
+html.light .egzy-ambient__glow--a { background: radial-gradient(circle, rgba(22,163,74,0.16) 0%, rgba(22,163,74,0.0) 70%); }
+html.light .egzy-ambient__glow--b { background: radial-gradient(circle, rgba(22,163,74,0.10) 0%, rgba(22,163,74,0.0) 70%); }
+html.light .egzy-ambient__glow--c { background: radial-gradient(circle, rgba(14,165,233,0.10) 0%, rgba(14,165,233,0.0) 70%); }
+html.light .egzy-ambient__grid { background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0); opacity: 0.5; }
+
+@keyframes egzyFloatA {
+  0% { transform: translateX(-50%) translate3d(0,0,0) scale(1); }
+  100% { transform: translateX(-50%) translate3d(2rem, 1.5rem, 0) scale(1.08); }
+}
+@keyframes egzyFloatB {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(-2rem, 2rem, 0) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .egzy-ambient__glow { animation: none !important; }
+}
+

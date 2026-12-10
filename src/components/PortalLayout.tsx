@@ -58,7 +58,13 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
   const isAdmin = (session?.user as { role?: string } | undefined)?.role === "admin";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="relative isolate flex min-h-screen flex-col text-foreground">
+      <div className="egzy-ambient" aria-hidden="true">
+        <div className="egzy-ambient__glow egzy-ambient__glow--a" />
+        <div className="egzy-ambient__glow egzy-ambient__glow--b" />
+        <div className="egzy-ambient__glow egzy-ambient__glow--c" />
+        <div className="egzy-ambient__grid" />
+      </div>
       <header className="sticky top-0 z-50 h-[72px] border-b border-border/80 bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5">
           <Link href={session ? "/" : "/login"} aria-label="EGZY Care">
@@ -205,5 +211,6 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
     </div>
   );
 }
+
 
 
