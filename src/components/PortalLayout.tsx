@@ -16,7 +16,7 @@ function Brand() {
   return (
     <span className="flex items-center gap-2.5" aria-label="EGZY Support Center">
       <img src="/images/logo-egzy.png" alt="EGZY" className="h-9 w-auto object-contain" />
-      <span className="hidden text-primary sm:inline" aria-hidden="true">●</span>
+      <span className="hidden text-[8px] leading-none text-primary sm:inline" aria-hidden="true">●</span>
       <span className="hidden font-mono text-[10px] tracking-[0.18em] text-muted-foreground sm:inline">
         SUPPORT CENTER
       </span>
@@ -205,4 +205,5 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
     </div>
   );
 }
+
 

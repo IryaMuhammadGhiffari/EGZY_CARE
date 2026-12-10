@@ -24,30 +24,31 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
   const tickets = await listMyTickets(code || undefined);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <div className="mx-auto max-w-2xl text-center"><p className="eyebrow">Pelacakan</p>
-      <h1 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Cek status tiket</h1>
-      <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Masukkan kode tiket (contoh: EGZ-2026-0001) atau email yang Anda gunakan saat mengajukan laporan.
-      </p>
-
+    <div className="mx-auto max-w-4xl px-5 py-12">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="eyebrow">Pelacakan</p>
+        <h1 className="mt-3 font-display text-2xl font-semibold sm:text-3xl">Cek status tiket</h1>
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          Masukkan kode tiket (contoh: <span className="font-mono text-foreground/80">EGZ-2026-0001</span>) atau email yang dipakai saat mengajukan laporan.
+        </p>
       </div>
-      <form action="/track" method="get" className="mx-auto mt-6 flex max-w-xl gap-2">
+
+      <form action="/track" method="get" className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
         <label htmlFor="code" className="sr-only">Kode tiket atau email</label>
         <input
           id="code"
           name="code"
           defaultValue={code}
           placeholder="Kode tiket atau email"
-          className="h-11 w-full rounded-xl border border-input bg-background px-4 text-sm outline-none placeholder:text-muted-foreground focus:border-primary"
+          className="h-12 w-full rounded-xl border border-input bg-background px-4 text-sm outline-none placeholder:text-muted-foreground focus:border-primary"
         />
-        <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">
+        <button type="submit" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
           <Search className="size-4" aria-hidden />
           Cari tiket
         </button>
       </form>
 
-      <div className="mt-8 space-y-4">
+      <div className="mt-10 space-y-4">
         {tickets.length === 0 ? (
           <EmptyState hasQuery={Boolean(code)} />
         ) : (
@@ -98,10 +99,6 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
           })
         )}
       </div>
-
-      <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-        Masukkan kode tiket atau email untuk melacak status. Total alur status: Open &rarr; In Progress &rarr; Pending Vendor &rarr; Resolved &rarr; Closed.
-      </p>
     </div>
   );
 }
@@ -114,19 +111,23 @@ function formatDateTime(value: string) {
 
 function EmptyState({ hasQuery }: { hasQuery: boolean }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-8 text-center">
-      <h2 className="font-display text-xl font-semibold">{hasQuery ? "Tiket tidak ditemukan" : "Lacak tiket Anda"}</h2>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+    <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center">
+      <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-secondary">
+        <Search className="size-5 text-muted-foreground" aria-hidden />
+      </div>
+      <h2 className="font-display text-lg font-semibold">
+        {hasQuery ? "Tiket tidak ditemukan" : "Belum ada pencarian"}
+      </h2>
+      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
         {hasQuery
-          ? "Periksa kembali kode tiket atau email Anda."
-          : "Masukkan kode tiket (contoh: EGZ-2026-0001) atau email yang dipakai saat mengajukan laporan."}
+          ? "Periksa kembali kode tiket atau email Anda, lalu coba lagi."
+          : "Masukkan kode tiket atau email di atas untuk melihat status laporan Anda."}
       </p>
       {!hasQuery ? (
-        <Link href="/submit" className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+        <Link href="/submit" className="mt-5 inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">
           Buat tiket baru
         </Link>
       ) : null}
     </div>
   );
 }
-
