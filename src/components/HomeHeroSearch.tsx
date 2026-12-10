@@ -36,7 +36,7 @@ export function HomeHeroSearch({ articles }: { articles: KnowledgeArticle[] }) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Cari kendala, contoh: printer macet, QRIS gagalâ€¦"
+          placeholder="Cari kendala, contoh: printer macet, QRIS gagal..."
           aria-label="Cari panduan kendala"
           className="h-14 w-full rounded-xl border border-input bg-card pl-12 pr-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/30"
         />
@@ -94,4 +94,6 @@ export function HomeHeroSearch({ articles }: { articles: KnowledgeArticle[] }) {
     </div>
   );
 }
+
+
 

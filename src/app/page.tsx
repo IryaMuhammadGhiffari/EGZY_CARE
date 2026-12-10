@@ -24,8 +24,8 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
 };
 
 const TRUST_ITEMS = [
-  { title: "Respons cepat", detail: "5 mnt â€“ 24 jam" },
-  { title: "Tim teknis EGZY", detail: "Seninâ€“Sabtu" },
+  { title: "Respons cepat", detail: "5 mnt – 24 jam" },
+  { title: "Tim teknis EGZY", detail: "Senin–Sabtu" },
   { title: "Verifikasi aman", detail: "Berbasis izin" },
 ];
 
@@ -196,5 +196,6 @@ export default async function HomePage() {
     </div>
   );
 }
+
 
 
