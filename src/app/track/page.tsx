@@ -25,13 +25,14 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <p className="eyebrow">Pelacakan</p>
+      <div className="mx-auto max-w-2xl text-center"><p className="eyebrow">Pelacakan</p>
       <h1 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">Cek status tiket</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+      <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         Masukkan kode tiket (contoh: EGZ-2026-0001) atau email yang Anda gunakan saat mengajukan laporan.
       </p>
 
-      <form action="/track" method="get" className="mt-6 flex max-w-xl gap-2">
+      </div>
+      <form action="/track" method="get" className="mx-auto mt-6 flex max-w-xl gap-2">
         <label htmlFor="code" className="sr-only">Kode tiket atau email</label>
         <input
           id="code"
@@ -128,3 +129,4 @@ function EmptyState({ hasQuery }: { hasQuery: boolean }) {
     </div>
   );
 }
+

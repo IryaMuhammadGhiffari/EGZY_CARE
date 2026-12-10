@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { PortalLayout } from "@/components/PortalLayout";
@@ -26,9 +26,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EGZY Support Center — Ticketing Management System",
+  title: "EGZY Support Center â€” Ticketing Management System",
   description:
-    "EGZY Support Center — pusat bantuan dan manajemen tiket kendala kiosk: perangkat keras, perangkat lunak, integrasi pembayaran, jaringan, dan layanan teknis.",
+    "EGZY Support Center â€” pusat bantuan dan manajemen tiket kendala kiosk: perangkat keras, perangkat lunak, integrasi pembayaran, jaringan, dan layanan teknis.",
   applicationName: "EGZY Care",
   appleWebApp: {
     title: "EGZY Care",
@@ -45,7 +45,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className="dark">
+        <html lang="id" className="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{__html:`(function(){try{var t=localStorage.getItem('egzy-theme');var l=t==='light';document.documentElement.classList.toggle('dark',!l);document.documentElement.classList.toggle('light',l);}catch(e){}})();`}} />
+      </head>
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} bg-background font-sans text-foreground antialiased`}
       >
@@ -54,3 +57,4 @@ export default function RootLayout({
     </html>
   );
 }
+

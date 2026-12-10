@@ -18,7 +18,7 @@ export default async function SubmitPage({
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12">
-      <header className="max-w-2xl">
+      <header className="mx-auto max-w-2xl text-center">
         <p className="eyebrow">Pengajuan Tiket</p>
         <h1 className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
           Laporkan kendala kiosk Anda
@@ -39,3 +39,4 @@ export default async function SubmitPage({
     </div>
   );
 }
+

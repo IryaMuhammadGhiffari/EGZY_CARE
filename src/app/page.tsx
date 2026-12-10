@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   CreditCard,
   Cpu,
@@ -24,8 +24,8 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
 };
 
 const TRUST_ITEMS = [
-  { title: "Respons cepat", detail: "5 mnt – 24 jam" },
-  { title: "Tim teknis EGZY", detail: "Senin–Sabtu" },
+  { title: "Respons cepat", detail: "5 mnt â€“ 24 jam" },
+  { title: "Tim teknis EGZY", detail: "Seninâ€“Sabtu" },
   { title: "Verifikasi aman", detail: "Berbasis izin" },
 ];
 
@@ -34,20 +34,20 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5">
-      <section className="relative overflow-hidden pb-12 pt-14 sm:pt-20">
+            <section className="relative overflow-hidden pb-12 pt-14 sm:pt-20">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/10 blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-0 size-72 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
         />
-        <div className="relative">
+        <div className="relative mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent-foreground">
             <span className="size-1.5 rounded-full bg-primary" />
-            System online · EGZY Support
+            System online Â· EGZY Support
           </span>
-          <h1 className="mt-6 max-w-3xl font-display text-[2.1rem] font-semibold leading-[1.08] sm:text-[2.9rem] lg:text-[3.25rem]">
+          <h1 className="mx-auto mt-6 max-w-3xl font-display text-[2.1rem] font-semibold leading-[1.08] sm:text-[2.9rem] lg:text-[3.25rem]">
             Hi, ada yang bisa <span className="text-primary">kami bantu?</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
             Cari panduan pemecahan masalah kiosk, atau ajukan tiket dukungan.
             Tim teknis EGZY menangani kendala perangkat keras, aplikasi,
             integrasi pembayaran, dan jaringan.
@@ -196,3 +196,5 @@ export default async function HomePage() {
     </div>
   );
 }
+
+

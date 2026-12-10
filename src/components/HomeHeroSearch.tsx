@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -26,7 +26,7 @@ export function HomeHeroSearch({ articles }: { articles: KnowledgeArticle[] }) {
     : "/knowledge";
 
   return (
-    <div className="mt-8 max-w-2xl">
+    <div className="mx-auto mt-8 max-w-2xl text-left">
       <div className="relative">
         <Search
           className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
@@ -36,13 +36,13 @@ export function HomeHeroSearch({ articles }: { articles: KnowledgeArticle[] }) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Cari kendala, contoh: printer macet, QRIS gagal…"
+          placeholder="Cari kendala, contoh: printer macet, QRIS gagalâ€¦"
           aria-label="Cari panduan kendala"
           className="h-14 w-full rounded-xl border border-input bg-card pl-12 pr-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/30"
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
         <span>Populer:</span>
         {POPULAR.map((term) => (
           <button
@@ -94,3 +94,4 @@ export function HomeHeroSearch({ articles }: { articles: KnowledgeArticle[] }) {
     </div>
   );
 }
+

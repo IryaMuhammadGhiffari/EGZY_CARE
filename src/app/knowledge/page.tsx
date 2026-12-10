@@ -1,4 +1,4 @@
-import { KnowledgeBrowser } from "@/components/KnowledgeBrowser";
+﻿import { KnowledgeBrowser } from "@/components/KnowledgeBrowser";
 import { listKnowledgeArticles } from "@/server/articles";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,7 @@ export default async function KnowledgePage({
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
-      <header className="max-w-2xl">
+      <header className="mx-auto max-w-2xl text-center">
         <p className="eyebrow">Basis Pengetahuan</p>
         <h1 className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
           Panduan pemecahan masalah kiosk
@@ -41,3 +41,4 @@ export default async function KnowledgePage({
     </div>
   );
 }
+
