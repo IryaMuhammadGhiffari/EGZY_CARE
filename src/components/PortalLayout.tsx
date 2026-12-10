@@ -110,8 +110,7 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
               </>
             ) : (
               <>
-                <Link href="/login" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Masuk</Link>
-                <Link href="/register" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">Daftar</Link>
+                <a href="https://management-ticketing-gsd6.vercel.app/login" className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">Login Admin</a>
               </>
             )}
           </div>
@@ -152,8 +151,7 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
                   </>
                 ) : (
                   <>
-                    <Link href="/login" onClick={() => setMenuOpen(false)} className="text-sm text-muted-foreground">Masuk</Link>
-                    <Link href="/register" onClick={() => setMenuOpen(false)} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Daftar</Link>
+                    <a href="https://management-ticketing-gsd6.vercel.app/login" onClick={() => setMenuOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground">Login Admin</a>
                   </>
                 )}
               </div>
@@ -207,3 +205,4 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
     </div>
   );
 }
+
