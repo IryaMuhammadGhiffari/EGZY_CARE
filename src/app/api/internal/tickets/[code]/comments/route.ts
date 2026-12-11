@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/server/db";
+import { listTicketAttachments } from "@/server/tickets";
 
 function unauthorized() {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -34,7 +35,13 @@ export async function GET(
      order by created_at asc`,
     [ticket.id],
   );
-  return NextResponse.json({ ticket_code: ticket.ticket_code, comments });
+  const attachments = await listTicketAttachments(ticket.id);
+  const base = new URL(request.url).origin;
+  const mapped = attachments.map((a) => ({
+    ...a,
+    url: a.url.startsWith("http") ? a.url : base + a.url,
+  }));
+  return NextResponse.json({ ticket_code: ticket.ticket_code, comments, attachments: mapped });
 }
 
 export async function POST(
