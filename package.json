@@ -17,6 +17,7 @@
     "@neondatabase/serverless": "^1.2.2",
     "@radix-ui/react-slot": "^1.5.3",
     "@types/leaflet": "^1.9.23",
+    "@vercel/blob": "^2.9.0",
     "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

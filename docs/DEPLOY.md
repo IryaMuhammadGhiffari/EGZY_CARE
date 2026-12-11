@@ -53,7 +53,8 @@ Di Vercel Project → **Settings → Environment Variables**, set:
 | `BETTER_AUTH_SECRET` | Ya | Secret acak panjang untuk Better Auth. Jangan pakai nilai contoh. |
 | `BETTER_AUTH_URL` | Ya | URL publik aplikasi, mis. `https://<domain>.vercel.app` (produksi). |
 | `RESEND_API_KEY` | Opsional* | API key Resend. Jika kosong, email dicatat ke log (mode konsol). |
-| `STORAGE_DRIVER` | Ya | `local` (dev saja) atau `r2` (disarankan produksi). |
+| `STORAGE_DRIVER` | Ya | `local` (dev), `r2`, atau `vercel-blob` (produksi, disarankan di Vercel). |
+| `BLOB_READ_WRITE_TOKEN` | Jika `vercel-blob` | Otomatis saat Blob store di-connect ke project Vercel. |
 | `R2_ENDPOINT` | Jika `r2` | Endpoint S3-compatible Cloudflare R2. |
 | `R2_BUCKET` | Jika `r2` | Nama bucket. |
 | `R2_ACCESS_KEY_ID` | Jika `r2` | Access key R2. |

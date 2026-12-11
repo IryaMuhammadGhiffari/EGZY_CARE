@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+﻿import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -116,6 +116,32 @@ export async function readLocalFile(fileKey: string): Promise<Buffer> {
   return readFile(localPath(fileKey));
 }
 
+class VercelBlobStorageDriver implements StorageDriver {
+  async createUploadUrl(file: StoredFile): Promise<UploadTarget> {
+    const token = randomUUID();
+    const url = `/api/uploads/blob?key=${encodeURIComponent(file.fileKey)}&token=${token}&ct=${encodeURIComponent(file.fileType || "application/octet-stream")}&name=${encodeURIComponent(file.fileName)}`;
+    return {
+      fileKey: file.fileKey,
+      uploadUrl: url,
+      method: "PUT",
+      headers: { "content-type": file.fileType || "application/octet-stream" },
+    };
+  }
+
+  async createDownloadUrl(fileKey: string): Promise<string> {
+    return `/api/uploads/blob?key=${encodeURIComponent(fileKey)}`;
+  }
+
+  async delete(fileKey: string): Promise<void> {
+    const { del, list } = await import("@vercel/blob");
+    const { blobs } = await list({ prefix: fileKey, limit: 10 });
+    const matches = blobs.filter((b) => b.pathname === fileKey);
+    if (matches.length > 0) {
+      await del(matches.map((b) => b.url));
+    }
+  }
+}
+
 class R2StorageDriver implements StorageDriver {
   private endpoint: string;
   private bucket: string;
@@ -182,6 +208,8 @@ let cached: StorageDriver | null = null;
 export function getStorage(): StorageDriver {
   if (cached) return cached;
   const driver = (process.env.STORAGE_DRIVER || "local").toLowerCase();
-  cached = driver === "r2" ? new R2StorageDriver() : new LocalStorageDriver();
+  if (driver === "r2") cached = new R2StorageDriver();
+  else if (driver === "vercel-blob" || driver === "blob") cached = new VercelBlobStorageDriver();
+  else cached = new LocalStorageDriver();
   return cached;
 }
