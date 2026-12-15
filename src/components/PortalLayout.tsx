@@ -114,11 +114,7 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
                   Keluar
                 </button>
               </>
-            ) : (
-              <>
-                <a href="/login" className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">Login Admin</a>
-              </>
-            )}
+            ) : null}
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
@@ -155,11 +151,7 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
                     <Link href="/submit" onClick={() => setMenuOpen(false)} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">+ Buat Tiket</Link>
                     <button type="button" onClick={() => { setMenuOpen(false); void signOut(); }} className="text-sm text-muted-foreground">Keluar</button>
                   </>
-                ) : (
-                  <>
-                    <a href="/login" onClick={() => setMenuOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground">Login Admin</a>
-                  </>
-                )}
+                ) : null}
               </div>
             </nav>
           </div>
