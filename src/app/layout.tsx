@@ -26,9 +26,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EGZY Support Center â€” Ticketing Management System",
+  title: "EGZY Support Center — Ticketing Management System",
   description:
-    "EGZY Support Center â€” pusat bantuan dan manajemen tiket kendala kiosk: perangkat keras, perangkat lunak, integrasi pembayaran, jaringan, dan layanan teknis.",
+    "EGZY Support Center — pusat bantuan dan manajemen tiket kendala kiosk: perangkat keras, perangkat lunak, integrasi pembayaran, jaringan, dan layanan teknis.",
   applicationName: "EGZY Care",
   appleWebApp: {
     title: "EGZY Care",
@@ -57,4 +57,5 @@ export default function RootLayout({
     </html>
   );
 }
+
 

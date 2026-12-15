@@ -76,7 +76,7 @@ export function LoginForm({ next, emailHint }: { next?: string; emailHint?: stri
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       <Button type="submit" disabled={pending} className="w-full rounded-full">
-        {pending ? "Memeriksaâ€¦" : "Masuk"}
+        {pending ? "Memeriksa..." : "Masuk"}
       </Button>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
@@ -90,6 +90,7 @@ export function LoginForm({ next, emailHint }: { next?: string; emailHint?: stri
     </form>
   );
 }
+
 
 
 

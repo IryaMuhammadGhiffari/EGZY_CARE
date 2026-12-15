@@ -153,7 +153,7 @@ export function RegisterForm({ initialEmail, initialStep }: { initialEmail?: str
         {notice ? <p className="text-sm text-accent-foreground">{notice}</p> : null}
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         <Button type="submit" disabled={pending} className="w-full rounded-full">
-          {pending ? "Memverifikasiâ€¦" : "Verifikasi"}
+          {pending ? "Memverifikasi..." : "Verifikasi"}
         </Button>
         <div className="flex items-center justify-between text-sm text-muted-foreground">
           <button
@@ -233,7 +233,7 @@ export function RegisterForm({ initialEmail, initialStep }: { initialEmail?: str
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       <Button type="submit" disabled={pending} className="w-full rounded-full">
-        {pending ? "Mendaftarâ€¦" : "Daftar"}
+        {pending ? "Mendaftar..." : "Daftar"}
       </Button>
       <p className="text-sm text-muted-foreground">
         Sudah punya akun?{" "}
@@ -244,6 +244,7 @@ export function RegisterForm({ initialEmail, initialStep }: { initialEmail?: str
     </form>
   );
 }
+
 
 
 
