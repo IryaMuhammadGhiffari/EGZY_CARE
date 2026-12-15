@@ -715,10 +715,19 @@ export function SubmitTicketForm({
                 <p className="mt-2 text-xs text-muted-foreground">{geoStatus}</p>
               ) : null}
               {lat !== undefined && lng !== undefined ? (
-                <p className="mt-2 font-mono text-[11px] text-muted-foreground">
-                  {lat}, {lng}
-                  {akurasiM ? ` (akurasi ${akurasiM} m)` : ""}
-                </p>
+                <div className="mt-3 overflow-hidden rounded-xl border border-border bg-background/40">
+                  <iframe
+                    title="Peta lokasi terpilih"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="block aspect-[16/10] w-full border-0"
+                    src={'https://www.openstreetmap.org/export/embed.html?bbox=' + (Number(lng)-0.01) + '%2C' + (Number(lat)-0.01) + '%2C' + (Number(lng)+0.01) + '%2C' + (Number(lat)+0.01) + '&layer=mapnik&marker=' + Number(lat) + '%2C' + Number(lng)}
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2 text-[11px] text-muted-foreground">
+                    <span className="font-mono">{lat}, {lng}{akurasiM ? ` (akurasi ${akurasiM} m)` : ""}</span>
+                    <a href={'https://www.google.com/maps?q=' + lat + ',' + lng} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">Buka di Google Maps</a>
+                  </div>
+                </div>
               ) : null}
             </div>
           </div>
