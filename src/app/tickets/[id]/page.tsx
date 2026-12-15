@@ -76,6 +76,25 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
           <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{plainText(ticket.description)}</p>
         </div>
 
+        {ticket.lat != null && ticket.lng != null ? (
+          <div className="mt-6">
+            <h2 className="font-display text-base font-semibold">Lokasi GPS</h2>
+            <div className="mt-3 overflow-hidden rounded-xl border border-border bg-background/40">
+              <iframe
+                title="Peta lokasi tiket"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block aspect-[16/10] w-full border-0"
+                src={'https://www.openstreetmap.org/export/embed.html?bbox=' + (Number(ticket.lng)-0.01) + '%2C' + (Number(ticket.lat)-0.01) + '%2C' + (Number(ticket.lng)+0.01) + '%2C' + (Number(ticket.lat)+0.01) + '&layer=mapnik&marker=' + Number(ticket.lat) + '%2C' + Number(ticket.lng)}
+              />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <a href={'https://www.google.com/maps?q=' + ticket.lat + ',' + ticket.lng} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">Buka di Google Maps</a>
+              <span>{Number(ticket.lat).toFixed(5)}, {Number(ticket.lng).toFixed(5)}{ticket.akurasi_m ? ` (±${Math.round(ticket.akurasi_m)} m)` : ''}</span>
+            </div>
+          </div>
+        ) : null}
+
         {ticket.supporting_link ? (
           <div className="mt-6">
             <h2 className="font-display text-base font-semibold">Tautan pendukung</h2>
