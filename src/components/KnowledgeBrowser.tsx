@@ -28,7 +28,7 @@ export function KnowledgeBrowser({
     categories.includes(initialCategory) ? initialCategory : ALL_CATEGORIES,
   );
   const [selectedId, setSelectedId] = useState<string | undefined>(
-    initialArticleId,
+    initialArticleId ?? articles[0]?.id,
   );
 
   const filtered = useMemo(
@@ -105,6 +105,11 @@ export function KnowledgeBrowser({
                       <span className="mt-1 block text-sm font-medium leading-snug">
                         {article.title}
                       </span>
+                      {article.summary ? (
+                        <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                          {article.summary}
+                        </span>
+                      ) : null}
                     </button>
                   </li>
                 );
