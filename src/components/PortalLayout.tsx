@@ -66,13 +66,13 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
         <div className="egzy-ambient__grid" />
       </div>
       <header className="sticky top-0 z-50 h-[72px] border-b border-border/80 bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5">
-          <Link href={session ? "/" : "/login"} aria-label="EGZY Care">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 md:grid md:grid-cols-[1fr_auto_1fr]">
+          <Link href={session ? "/" : "/login"} aria-label="EGZY Care" className="justify-self-start">
             <Brand />
           </Link>
 
           {!isAuthPage ? (
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+            <nav className="hidden items-center justify-center gap-1 md:flex" aria-label="Navigasi utama">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -93,7 +93,7 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
             </nav>
           ) : null}
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center justify-end gap-3 md:flex">
             <button type="button" onClick={toggleTheme} className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground" aria-label={theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}>
               {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
