@@ -7,6 +7,7 @@ import { ReplyForm } from "@/components/ReplyForm";
 import { StatusBadge } from "@/components/StatusBadge";
 import { formatRelative, plainText, slaState } from "@/lib/format";
 import { addRequesterComment, getTicket, listTicketAttachments, listTicketComments } from "@/server/tickets";
+import { AutoRefresh } from "@/components/AutoRefresh";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,7 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-12">
+      <AutoRefresh intervalMs={10000} />
       <Link href="/track" className="text-sm text-muted-foreground hover:text-foreground">&larr; Kembali ke pelacakan</Link>
 
       <div className="mt-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
