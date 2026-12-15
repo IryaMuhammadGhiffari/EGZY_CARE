@@ -30,6 +30,9 @@ export type TicketDetail = TicketListItem & {
   lat: number | null;
   lng: number | null;
   akurasi_m: number | null;
+  repair_pic: string | null;
+  repair_photo_url: string | null;
+  admin_note: string | null;
 };
 
 export type TicketComment = {
@@ -102,7 +105,7 @@ async function getTicketRow(id: string): Promise<TicketDetail | null> {
     `select id, ticket_code, subject, status, priority, created_at, updated_at, sla_due_at,
             service_category, location, requester_name, requester_email, requester_phone,
             kiosk_id, sub_category, description, supporting_link, assigned_agent_name,
-            resolved_at, closed_at, created_by, lat, lng, akurasi_m
+            resolved_at, closed_at, created_by, lat, lng, akurasi_m, repair_pic, repair_photo_url, admin_note
      from tickets where id = $1 limit 1`,
     [id],
   );

@@ -76,6 +76,24 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
           <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{plainText(ticket.description)}</p>
         </div>
 
+        {(ticket.repair_pic || ticket.repair_photo_url || ticket.admin_note) ? (
+          <div className="mt-6 rounded-xl border border-border bg-background/40 p-4">
+            <h2 className="font-display text-base font-semibold">Penanganan</h2>
+            <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+              {ticket.repair_pic ? <div><dt className="text-xs text-muted-foreground">PIC perbaikan</dt><dd className="text-sm text-foreground">{ticket.repair_pic}</dd></div> : null}
+              {ticket.admin_note ? <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">Catatan admin</dt><dd className="whitespace-pre-wrap text-sm text-foreground">{ticket.admin_note}</dd></div> : null}
+            </dl>
+            {ticket.repair_photo_url ? (
+              <div className="mt-3">
+                <p className="text-xs text-muted-foreground">Foto bukti perbaikan</p>
+                <a href={ticket.repair_photo_url} target="_blank" rel="noreferrer" className="mt-2 block overflow-hidden rounded-xl border border-border">
+                  <img src={ticket.repair_photo_url} alt="Foto bukti perbaikan" loading="lazy" className="block max-h-80 w-full bg-black/20 object-contain" />
+                </a>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
         {ticket.lat != null && ticket.lng != null ? (
           <div className="mt-6">
             <h2 className="font-display text-base font-semibold">Lokasi GPS</h2>
