@@ -9,11 +9,20 @@ function getKey(request: NextRequest): string | null {
   return request.nextUrl.searchParams.get("key");
 }
 
+function checkAuth(request: NextRequest) {
+  const token = process.env.INTERNAL_INTAKE_TOKEN;
+  const got = request.headers.get("x-egzy-intake-token");
+  return !!token && !!got && got === token;
+}
+
 export async function PUT(request: NextRequest) {
+  const key = getKey(request);
+  // Public ticket uploads are allowed for the tickets prefix; other uploads require internal token.
+  const isPublicTicketUpload = !!key && key.startsWith("uploads/tickets/");
+  if (!isPublicTicketUpload && !checkAuth(request)) return bad(401, "Unauthorized");
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return bad(500, "BLOB_READ_WRITE_TOKEN belum dikonfigurasi.");
   }
-  const key = getKey(request);
   if (!key) return bad(400, "Kunci file hilang.");
 
   const contentType = request.nextUrl.searchParams.get("ct") || request.headers.get("content-type") || "application/octet-stream";
@@ -22,13 +31,13 @@ export async function PUT(request: NextRequest) {
     return bad(413, "File terlalu besar.");
   }
 
-  await put(key, body, {
+  const blob = await put(key, body, {
     access: "public",
     addRandomSuffix: false,
     contentType,
   });
 
-  return new NextResponse(null, { status: 200 });
+  return NextResponse.json({ ok: true, key, url: blob.url }, { status: 200 });
 }
 
 export async function GET(request: NextRequest) {
@@ -46,6 +55,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!checkAuth(request)) return bad(401, "Unauthorized");
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return bad(500, "BLOB_READ_WRITE_TOKEN belum dikonfigurasi.");
   }
