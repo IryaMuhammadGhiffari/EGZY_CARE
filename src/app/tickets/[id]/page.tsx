@@ -109,18 +109,28 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
           {attachments.length === 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">Tidak ada lampiran.</p>
           ) : (
-            <ul className="mt-3 space-y-2">
-              {attachments.map((file) => (
-                <li key={file.id} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/50 px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm text-foreground">{file.file_name || "Lampiran"}</p>
-                    <p className="text-xs text-muted-foreground">{file.file_type || "file"}{file.file_size ? ` · ${formatBytes(file.file_size)}` : ""}</p>
-                  </div>
-                  <a href={file.url} target="_blank" rel="noreferrer" className="shrink-0 text-sm text-primary hover:underline">
-                    Buka
-                  </a>
-                </li>
-              ))}
+            <ul className="mt-3 space-y-3">
+              {attachments.map((file) => {
+                const isImage = (file.file_type || "").startsWith("image/") || /\.(jpg|jpeg|png|gif|webp)$/i.test(file.file_name || "");
+                return (
+                  <li key={file.id} className="overflow-hidden rounded-xl border border-border bg-background/50">
+                    {isImage ? (
+                      <a href={file.url} target="_blank" rel="noreferrer" className="block">
+                        <img src={file.url} alt={file.file_name || "Lampiran"} loading="lazy" className="block max-h-80 w-full bg-black/20 object-contain" />
+                      </a>
+                    ) : null}
+                    <div className="flex items-center justify-between gap-3 px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm text-foreground">{file.file_name || "Lampiran"}</p>
+                        <p className="text-xs text-muted-foreground">{file.file_type || "file"}{file.file_size ? ` · ${formatBytes(file.file_size)}` : ""}</p>
+                      </div>
+                      <a href={file.url} target="_blank" rel="noreferrer" className="shrink-0 text-sm text-primary hover:underline">
+                        Buka
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
           <p className="mt-2 text-xs text-muted-foreground">Tautan lampiran bersifat sementara.</p>
