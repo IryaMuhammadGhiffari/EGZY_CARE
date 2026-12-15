@@ -24,9 +24,9 @@ export const auth = betterAuth({
   trustedOrigins: [
     baseURL,
     "http://localhost:3000",
+    "https://egzy-care.vercel.app",
     "https://management-ticketing-gsd6.vercel.app",
-    "https://management-ticketing-gsd6-*.vercel.app",
-    "https://*.management-ticketing-gsd6.vercel.app",
+    "https://*.vercel.app",
   ],
   ...(process.env.BETTER_AUTH_SECRET
     ? { secret: process.env.BETTER_AUTH_SECRET }

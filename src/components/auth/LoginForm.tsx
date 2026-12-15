@@ -31,11 +31,12 @@ export function LoginForm({ next, emailHint }: { next?: string; emailHint?: stri
     setPending(false);
 
     if (signInError) {
-            if (signInError.status === 403) {
+      const msg = signInError.message || "";
+      if (signInError.status === 403 && /verif/i.test(msg)) {
         setError("Email belum diverifikasi. Cek email Anda untuk kode OTP, atau hubungi admin.");
         return;
       }
-      setError(signInError.message || "Email atau kata sandi salah.");
+      setError(msg || "Email atau kata sandi salah.");
       return;
     }
     router.push(next && next.startsWith("/") ? next : "/");
