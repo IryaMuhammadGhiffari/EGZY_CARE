@@ -115,7 +115,6 @@ export function SubmitTicketForm({
   const [requesterName, setRequesterName] = useState(defaultName);
   const [requesterPhone, setRequesterPhone] = useState("");
   const [requesterEmail, setRequesterEmail] = useState(defaultEmail);
-  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [uploadWarning, setUploadWarning] = useState<string | null>(null);
@@ -226,9 +225,6 @@ export function SubmitTicketForm({
         next.requester_phone = "Nomor WhatsApp wajib diisi.";
       if (!EMAIL_RE.test(requesterEmail.trim()))
         next.requester_email = "Masukkan email yang valid.";
-      if (!consent)
-        next.consent =
-          "Centang persetujuan di atas sebelum mengirim tiket.";
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -325,7 +321,6 @@ export function SubmitTicketForm({
     setAkurasiM(undefined);
     setGeoStatus(null);
     setRequesterPhone("");
-    setConsent(false);
     setErrors({});
     setSubmitError(null);
     setUploadWarning(null);
@@ -799,25 +794,6 @@ export function SubmitTicketForm({
               </div>
             </div>
 
-            <label className="flex items-start gap-3 rounded-xl border border-border bg-background p-4 text-sm">
-              <input
-                type="checkbox"
-                checked={consent}
-                onChange={(event) => {
-                  setConsent(event.target.checked);
-                  clearError("consent");
-                }}
-                className="mt-0.5 size-4 accent-[#31f68d]"
-              />
-              <span>
-                Data yang saya kirim sudah benar, dan saya mengizinkan tim EGZY
-                menghubungi saya serta memeriksa perangkat dari jarak jauh bila
-                diperlukan.
-              </span>
-            </label>
-            {errors.consent ? (
-              <p className="text-sm text-destructive">{errors.consent}</p>
-            ) : null}
 
             <div className="rounded-2xl border border-border bg-background p-5">
               <h2 className="font-display text-base font-semibold">
