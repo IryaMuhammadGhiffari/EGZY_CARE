@@ -42,7 +42,7 @@ export default async function HomePage() {
         <div className="relative mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent-foreground">
             <span className="size-1.5 rounded-full bg-primary" />
-            System online Â· EGZY Support
+            System online ? EGZY Support
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl font-display text-[2.1rem] font-semibold leading-[1.08] sm:text-[2.9rem] lg:text-[3.25rem]">
             Hi, ada yang bisa <span className="text-primary">kami bantu?</span>
